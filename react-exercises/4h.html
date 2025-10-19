@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Basics</title>
+</head>
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+  <script type="text/babel">
+    
+    function Button({initial=0}){
+        
+        const count=React.useState(initial)
+        const current=count[0];
+        const updater=count[1];
+        const buttonElem=React.useRef();
+        function increase(){
+        
+        console.log("Click")
+        return updater(current+1);
+    }
+    function reset(){
+        return updater(0);
+    }
+    function autoclick(){
+        setInterval(()=>{
+            const btn = buttonElem.current;
+            if (btn) {
+                btn.click();
+            }
+        }, 1000)
+    }
+        return (
+            <>
+            {current===1  && <button onClick={increase} ref={buttonElem}
+            >Click {count} time</button>}
+            {current !==1 && <button onClick={increase} ref={buttonElem}
+            >Click {current} times</button>}
+            <button onClick={reset}>Reset</button>
+            <button onClick={autoclick}>Auto</button>
+            </>
+        )
+    }
+    function App(){
+        return(
+            <>
+            <Button initial={0}/>
+            </>
+        )
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+  </script>
+</body>
+</html>

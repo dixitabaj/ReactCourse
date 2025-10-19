@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Basics</title>
+</head>
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+  <script type="text/babel">
+    
+    function Button({initial=0}){
+        
+        const count=React.useState(initial)
+        const current=count[0];
+        const updater=count[1];
+        
+        function increase(){
+        
+        console.log("Click")
+        return updater(current+1);
+    }
+    function reset(){
+        return updater(0);
+    }
+        return (
+            <>
+            {current===1  && <button onClick={increase} >Click {count} time</button>}
+            {current !==1 && <button onClick={increase}>Click {count} times</button>}
+            <button onClick={reset}>Reset</button>
+            </>
+        )
+    }
+    function App(){
+        return(
+            <>
+            <Button initial={0}/>
+            <Button initial={0}/>
+            </>
+        )
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App />);
+  </script>
+</body>
+</html>

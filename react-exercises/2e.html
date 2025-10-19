@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Basics</title>
+</head>
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script><!--  babel is a react compiler -->
+  <script type="text/babel">
+     function Item(props){
+        const name=props.itemName;
+        const price=props.itemPrice;
+        const discountPrice=props.discountPrice;
+        return (
+            <>
+            <p>{name}</p>
+            
+            {discountPrice  && <div>
+                <del>
+                    <p>${price}</p>
+                    </del>
+            <p>${discountPrice}</p>
+            </div>}
+            {!discountPrice  && <p>${price}</p>}
+            
+            <button>Add to Cart</button>
+            </>
+        )
+     }
+     function App(){
+        return(
+            <>
+        <Item itemName="Cotton Socks" itemPrice="10.90" discountPrice="5.45"/>
+        <Item itemName="Plain T-Shirt" itemPrice="7.90"/>
+        </>
+     )
+     }
+     const app=document.querySelector('.js-container')
+     ReactDOM.createRoot(app).render(<App />)
+  </script>
+</body>
+</html>

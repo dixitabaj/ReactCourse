@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Basics</title>
+  <style>
+
+    .app-container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 300px;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+      width: 100px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      margin-top: 5px;
+      margin-left: 40px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="js-container"></div>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/day.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <script type="text/babel">
+    function Message() {
+      return (
+        <p>Hello, welcome to my website</p>
+      )
+    }
+
+
+    function LoginForm() {
+        const showArray=React.useState("true");
+        const current=showArray[0];
+        const updated=showArray[1];
+        
+        function showPassword(){
+            if (current){
+                !updated()
+            }
+            else{
+                updated(true)
+            }
+        }
+      return (
+        <>
+          <input placeholder="Email" /><br />
+          <input placeholder="Password" type={current ? "password": "text"} /> 
+          <button onClick={showPassword}>{current ? "Show": "Hide"}</button>
+          <div>
+            <button>Login</button>
+            <button>Sign up</button>
+          </div>
+        </>
+      )
+    }
+
+    function App() {
+      return (
+        <div className="app-container">
+          <Message />
+          <LoginForm />
+        </div>
+      )
+    }
+
+    const app = document.querySelector('.js-container');
+    ReactDOM.createRoot(app).render(<App />);
+  </script>
+</body>
+</html>
